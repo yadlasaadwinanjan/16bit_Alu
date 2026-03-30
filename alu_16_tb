@@ -1,0 +1,43 @@
+module alu_16_test(
+
+    );
+    
+
+reg [15:0] A, B;
+reg [2:0] sel;
+wire [15:0] Y;
+wire Z, C, S, V;
+
+alu_16 uut (
+    .A(A),
+    .B(B),
+    .sel(sel),
+    .Y(Y),
+    .Z(Z),
+    .C(C),
+    .S(S),
+    .V(V)
+);
+
+initial begin
+    $display("A     B     sel   Y     Z C S V");
+
+    A = 16'd10; B = 16'd5;
+
+    sel = 3'b000; #10; // ADD
+    sel = 3'b001; #10; // SUB
+    sel = 3'b010; #10; // AND
+    sel = 3'b011; #10; // OR
+    sel = 3'b100; #10; // XOR
+    sel = 3'b101; #10; // NOT
+    sel = 3'b110; #10; // SHIFT LEFT
+    sel = 3'b111; #10; // SHIFT RIGHT
+
+    // Extra test (zero case)
+    A = 16'd5; B = 16'd5;
+    sel = 3'b001; #10; // SUB → should give zero
+
+    $finish;
+end
+
+endmodule
